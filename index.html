@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="StorySlip by Storitellah — turn a photo story into a narrow receipt-style printable memory slip. Free, offline-friendly, no login, no tracking." />
+  <meta name="theme-color" content="#faf7f0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StorySlip" />
+  <meta property="og:title" content="StorySlip by Storitellah" />
+  <meta property="og:description" content="Turn a photo story into a narrow receipt-style printable memory slip." />
+  <meta property="og:type" content="website" />
+  <title>StorySlip by Storitellah — Receipt-Style Memory Slips</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false">
+          <path d="M6 2h20v25l-2.5-2-2.5 2-2.5-2-2.5 2-2.5-2-2.5 2-2.5-2L6 27V2z" fill="#fffdf6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="10" y1="8"  x2="22" y2="8"  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="13" x2="22" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="18" x2="17" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1 class="brand-title">StorySlip</h1>
+          <p class="brand-sub">by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></p>
+        </div>
+      </div>
+      <div class="live-clock" aria-live="off">
+        <span id="clock-date" class="clock-date">—</span>
+        <span id="clock-time" class="clock-time">—</span>
+        <span id="clock-zone" class="clock-zone">—</span>
+      </div>
+    </div>
+  </header>
+
+  <p class="tagline">Turn a photo story into a narrow, printable memory slip — a little receipt for a big moment.</p>
+
+  <!-- ================= MAIN ================= -->
+  <main class="layout" id="main">
+
+    <!-- ---------- EDITOR COLUMN ---------- -->
+    <div class="editor-col">
+
+      <!-- Story details -->
+      <details class="panel" id="panel-details" open>
+        <summary class="panel-summary">
+          <span class="panel-icon" aria-hidden="true">☰</span> Story details
+          <span class="panel-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="panel-body">
+          <div class="field">
+            <label for="f-title">Project title</label>
+            <input type="text" id="f-title" maxlength="80" autocomplete="off" placeholder="e.g. Light in the Lanes" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Date</label>
+              <input type="date" id="f-date" />
+            </div>
+            <div class="field">
+              <label for="f-photographer">Photographer</label>
+              <input type="text" id="f-photographer" maxlength="60" autocomplete="off" placeholder="Name / credit" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-location">Location</label>
+            <div class="input-with-btn">
+              <input type="text" id="f-location" maxlength="80" autocomplete="off" placeholder="Neighbourhood, city" />
+              <button type="button" class="btn btn-ghost btn-small" id="btn-gps" title="Add approximate GPS coordinates (optional — asks permission)">📍 GPS</button>
+            </div>
+            <p class="hint" id="gps-hint">Optional: tap GPS to add approximate coordinates. Location permission is only requested if you tap it.</p>
+          </div>
+          <div class="field">
+            <label for="f-note">Project note <span class="opt">(optional)</span></label>
+            <textarea id="f-note" rows="2" maxlength="280" placeholder="A short note about this story…"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-contact">Contact or website <span class="opt">(optional)</span></label>
+            <input type="text" id="f-contact" maxlength="80" autocomplete="off" placeholder="hello@example.com · example.com" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Captions -->
+      <details class="panel" id="panel-captions" open>
+        <summary class="panel-summary">
+          <span class="panel-icon" aria-hidden="true">✎</span> Captions &amp; thumbnails
+          <span class="count-pill" id="caption-count">0</span>
+          <span class="panel-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="panel-body">
+          <p class="hint">5 to 10 captions. Drag the handle (or use ↑ ↓) to reorder. Drop an image onto a caption, or tap its photo box to upload.</p>
+          <div id="drop-hint" class="drop-hint" hidden>Drop images here to fill empty caption slots</div>
+          <ul class="caption-list" id="caption-list"></ul>
+          <div class="caption-actions">
+            <button type="button" class="btn" id="btn-add-caption">＋ Add caption</button>
+            <label class="btn btn-ghost file-btn">
+              🖼 Add images
+              <input type="file" id="bulk-images" accept="image/*" multiple hidden />
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Quote -->
+      <details class="panel" id="panel-quote" open>
+        <summary class="panel-summary">
+          <span class="panel-icon" aria-hidden="true">❝</span> Quote
+          <span class="panel-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="panel-body">
+          <div class="field">
+            <label for="f-quote">Quote text</label>
+            <textarea id="f-quote" rows="2" maxlength="240" placeholder="Something someone said that stays with you…"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-quote-by">Speaker name</label>
+              <input type="text" id="f-quote-by" maxlength="60" placeholder="Who said it" />
+            </div>
+            <div class="field">
+              <label for="f-quote-role">Role or location <span class="opt">(optional)</span></label>
+              <input type="text" id="f-quote-role" maxlength="60" placeholder="e.g. Teacher, Kibera" />
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Receipt style -->
+      <details class="panel" id="panel-style" open>
+        <summary class="panel-summary">
+          <span class="panel-icon" aria-hidden="true">⚙</span> Receipt size &amp; style
+          <span class="panel-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="panel-body">
+          <div class="field">
+            <span class="label">Receipt size</span>
+            <div class="chip-row" role="radiogroup" aria-label="Receipt size">
+              <label class="chip"><input type="radio" name="size" value="58" /> 58&nbsp;mm</label>
+              <label class="chip"><input type="radio" name="size" value="80" checked /> 80&nbsp;mm</label>
+              <label class="chip"><input type="radio" name="size" value="a4" /> A4 strip</label>
+              <label class="chip"><input type="radio" name="size" value="letter" /> Letter strip</label>
+              <label class="chip"><input type="radio" name="size" value="custom" /> Custom</label>
+            </div>
+            <div class="field custom-width" id="custom-width-wrap" hidden>
+              <label for="f-custom-width">Custom width (mm)</label>
+              <input type="number" id="f-custom-width" min="40" max="210" step="1" value="70" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Colour mode</span>
+            <div class="chip-row" role="radiogroup" aria-label="Colour mode">
+              <label class="chip"><input type="radio" name="colormode" value="bw" checked /> Black &amp; white</label>
+              <label class="chip"><input type="radio" name="colormode" value="accent" /> Accent colour</label>
+            </div>
+            <div class="accent-picker" id="accent-wrap" hidden>
+              <label for="f-accent">Accent</label>
+              <input type="color" id="f-accent" value="#d4380d" />
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Image style</span>
+            <div class="chip-row" role="radiogroup" aria-label="Image style">
+              <label class="chip"><input type="radio" name="imgstyle" value="dither" checked /> Thermal dither</label>
+              <label class="chip"><input type="radio" name="imgstyle" value="gray" /> Grayscale</label>
+              <label class="chip"><input type="radio" name="imgstyle" value="color" /> Original</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Extras</span>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" id="f-show-time" checked /> Time stamp</label>
+              <label class="chip"><input type="checkbox" id="f-show-barcode" checked /> Barcode doodle</label>
+            </div>
+          </div>
+          <div class="panel-footer-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="btn-demo">↺ Load demo story</button>
+            <button type="button" class="btn btn-ghost btn-small btn-danger" id="btn-clear">🗑 Clear all</button>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ---------- PREVIEW COLUMN ---------- -->
+    <div class="preview-col" id="preview-col">
+      <div class="preview-head">
+        <h2 class="preview-title">Receipt preview</h2>
+        <span class="preview-size" id="preview-size-label">80 mm</span>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <div class="receipt-shell">
+          <canvas id="receipt-canvas" aria-label="Live preview of your memory slip receipt" role="img"></canvas>
+        </div>
+      </div>
+      <div class="export-row" id="export-row">
+        <button type="button" class="btn btn-primary" id="btn-pdf">⬇ Export PDF</button>
+        <button type="button" class="btn" id="btn-print">🖨 Print</button>
+        <button type="button" class="btn" id="btn-png">🖼 Save image</button>
+      </div>
+      <p class="hint center">Print uses your browser dialog — pick “Save as PDF” there for print-to-PDF.</p>
+    </div>
+  </main>
+
+  <!-- ================= SUPPORT ================= -->
+  <section class="support" aria-labelledby="support-title">
+    <h2 id="support-title">Support the Creator</h2>
+    <p>StorySlip is free, offline-friendly, and tracker-free. If it helps you archive a memory, you can support the work:</p>
+    <div class="support-links">
+      <a class="support-card" href="https://patreon.com/kiberastories" target="_blank" rel="noopener">
+        <span class="support-icon" aria-hidden="true">♥</span>
+        <span class="support-name">Patreon</span>
+        <span class="support-detail">patreon.com/kiberastories</span>
+      </a>
+      <a class="support-card" href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener">
+        <span class="support-icon" aria-hidden="true">☕</span>
+        <span class="support-name">Ko-fi</span>
+        <span class="support-detail">ko-fi.com/kiberastories</span>
+      </a>
+      <button type="button" class="support-card" id="btn-mpesa" title="Tap to copy M-Pesa number">
+        <span class="support-icon" aria-hidden="true">📱</span>
+        <span class="support-name">M-Pesa</span>
+        <span class="support-detail">+254 711 254 986 <small>(tap to copy)</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <p><strong>StorySlip</strong> by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></p>
+    <p class="footer-fine">Everything stays in your browser — no login, no tracking, no uploads.</p>
+  </footer>
+
+  <!-- Mobile bottom toolbar -->
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Quick actions">
+    <button type="button" class="bar-btn" id="bar-preview">🧾<span>Preview</span></button>
+    <button type="button" class="bar-btn" id="bar-pdf">⬇<span>PDF</span></button>
+    <button type="button" class="bar-btn" id="bar-print">🖨<span>Print</span></button>
+    <button type="button" class="bar-btn" id="bar-png">🖼<span>Image</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Hidden print target: the receipt image is injected here for printing -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
