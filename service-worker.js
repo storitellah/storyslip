@@ -1,7 +1,7 @@
 /* StorySlip by Storitellah — service worker
    Cache-first app shell so the tool keeps working offline. */
 
-var CACHE = "storyslip-v1.0.0";
+var CACHE = "storyslip-v1.0.1";
 
 var SHELL = [
   "./",
@@ -9,6 +9,7 @@ var SHELL = [
   "./styles.css",
   "./script.js",
   "./manifest.json",
+  "./install.js",
   "./favicon.svg",
   "./favicon.ico",
   "./icons/icon-192.png",

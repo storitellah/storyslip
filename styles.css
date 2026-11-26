@@ -76,6 +76,10 @@ a { color: inherit; }
 }
 .brand-sub { margin: 0; font-size: 0.75rem; color: var(--ink-soft); }
 .brand-sub a { color: var(--accent); text-decoration-thickness: 1px; }
+.install-app { display: none; }
+.can-install .install-app { display: inline; }
+.install-app button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; }
+@media (pointer: coarse) { .install-app button { min-height: 32px; } }
 
 .live-clock {
   text-align: right;
